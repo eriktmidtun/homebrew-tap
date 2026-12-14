@@ -4,28 +4,28 @@ cask "rk" do
 
   on_macos do
     on_arm do
-      sha256 "5cddc6fd183cd82c2c9af197b22d98f04220225d35a1fb67ac6c06f8f0be69c5"
+      sha256 "e13ef055e8bfba083bbb132733d82d2cf250836cabd211020af31838582f1656"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "be3b1e642e0b9161465a5a72298d613866486bece14c9e552ce6de99f4f26b17"
+      sha256 "49d859ef0a63dc89cd9bb2ab6291dd09342dd9b05bb649d0c462927153c6a79c"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "e7b100f33fa87499891f3c60479070e4dada8d1be5fceeb05a13de2c1d46c7fe"
+      sha256 "1bba32101ab922f0699a1678aa3a3f1d847860cb35c5681e7580ce06b0f5255c"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "2e712dafc1e636d1149e99a3b5b0a62cf7b593ad0d05a3a07e0fee622f450b25"
+      sha256 "790e65a4cadea78bde9cad2b9a554f67288846d5dec26f58fbb1d0b8ae2d4e3c"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_linux_amd64.tar.gz"
     end
   end
 
   name "rk"
   desc "Docker Sandboxes, made easy, with your data kept apart"
-  homepage "https://github.com/eriktmidtun/rake"
+  homepage "https://github.com/eriktmidtun/rk"
 
   livecheck do
     skip "Auto-generated on release."
