@@ -4,21 +4,21 @@ cask "rk" do
 
   on_macos do
     on_arm do
-      sha256 "7f22f0485af51353bf7a50149fc38673e04aeb91e9ceb94d623b92edf7ad0b7c"
+      sha256 "5cddc6fd183cd82c2c9af197b22d98f04220225d35a1fb67ac6c06f8f0be69c5"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "25d46f26e95c3eb57578e5306cafae7b68a6c39f0c5405c0f790d44e6f8fef1c"
+      sha256 "be3b1e642e0b9161465a5a72298d613866486bece14c9e552ce6de99f4f26b17"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_darwin_amd64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "4a3f619ff49f20ea8dc0f55decb35ce36c30c3174c3f8a5372f30bb23870a276"
+      sha256 "e7b100f33fa87499891f3c60479070e4dada8d1be5fceeb05a13de2c1d46c7fe"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "0a14e058e1b10ac4c4478e07546c252871c3ce7edd362cd458ea3a6e4a024419"
+      sha256 "2e712dafc1e636d1149e99a3b5b0a62cf7b593ad0d05a3a07e0fee622f450b25"
       url "https://github.com/eriktmidtun/rk/releases/download/v#{version}/rk_#{version}_linux_amd64.tar.gz"
     end
   end
@@ -34,8 +34,8 @@ cask "rk" do
   binary "rk"
 
   postflight_steps do
-    if OS.mac?
-      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/rk"]
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/rk"], must_succeed: false
     end
   end
   generate_completions_from_executable "rk", "completion",
